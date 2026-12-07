@@ -743,7 +743,10 @@ final class WorkspaceStore {
             return
         }
         let worktrees = workspaces.filter { $0.worktreeParentId == workspace.id }
-        if worktrees.isEmpty {
+        let hasLiveWork = workspace.root.allPanes.contains { pane in
+            pane.tabs.contains { !$0.agent.isShell || $0.engine.needsConfirmQuit }
+        }
+        if worktrees.isEmpty, !hasLiveWork {
             closeWorkspace(workspace)
             return
         }

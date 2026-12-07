@@ -277,10 +277,12 @@ struct SidebarView: View {
                         String(localized: "closing %@", bundle: .kookyResources),
                         request.source.title
                     ),
-                    subtitleText: bulkSubtitle(
-                        closingCount: request.worktrees.count + 1,
-                        worktreeCount: request.worktrees.count
-                    ),
+                    subtitleText: request.worktrees.isEmpty
+                        ? String(localized: "running agents and processes in it will stop", bundle: .kookyResources)
+                        : bulkSubtitle(
+                            closingCount: request.worktrees.count + 1,
+                            worktreeCount: request.worktrees.count
+                        ),
                     worktreesAmong: request.worktrees,
                     confirm: { alsoDelete in
                         if let message = await store.performCloseSource(request, alsoDelete: alsoDelete) {

@@ -115,7 +115,7 @@ if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "env" {
     } else {
         payloadObject = KookyHookKit.buildLifecyclePayload(
             agent: agent,
-            event: event,
+            event: KookyHookKit.lifecycleEvent(agent: agent, event: event, hookStdin: stdinData),
             surface: surface
         )
     }

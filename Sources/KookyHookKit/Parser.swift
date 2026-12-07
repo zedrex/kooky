@@ -88,6 +88,17 @@ public enum KookyHookKit {
         ]
     }
 
+    /// Claude reports a signal kill (restart, crash, OOM) as SessionEnd
+    /// reason "other"; sending `idle` instead of `ended` keeps the tab an
+    /// agent tab so the next launch resumes it.
+    public static func lifecycleEvent(agent: String, event: String, hookStdin: Data) -> String {
+        guard agent == "claude", event == "ended",
+              let parsed = try? JSONSerialization.jsonObject(with: hookStdin) as? [String: Any],
+              parsed["reason"] as? String == "other"
+        else { return event }
+        return "idle"
+    }
+
     /// Marker appended only to commands launched by a real agent hook. Shell
     /// wrapper lifecycle pings intentionally omit it: they inherit the
     /// terminal's stdin, and draining a redirected stdin there could steal

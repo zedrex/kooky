@@ -41,10 +41,12 @@ struct ConfirmBulkCloseSheet: View {
                 .frame(width: 32, height: 1)
                 .padding(.vertical, 22)
 
-            worktreeList
-                .padding(.bottom, 14)
+            if !worktreesAmong.isEmpty {
+                worktreeList
+                    .padding(.bottom, 14)
 
-            alsoDeleteCheckbox
+                alsoDeleteCheckbox
+            }
 
             if let errorMessage {
                 Text(errorMessage)

@@ -65,6 +65,16 @@ final class KookyHookKitTests: XCTestCase {
 
     // MARK: Claude conversationId parsing
 
+    func testLifecycleEventKeepsKilledClaudeResumable() {
+        let killed = Data(#"{"hook_event_name":"SessionEnd","reason":"other"}"#.utf8)
+        let exited = Data(#"{"hook_event_name":"SessionEnd","reason":"prompt_input_exit"}"#.utf8)
+        XCTAssertEqual(KookyHookKit.lifecycleEvent(agent: "claude", event: "ended", hookStdin: killed), "idle")
+        XCTAssertEqual(KookyHookKit.lifecycleEvent(agent: "claude", event: "ended", hookStdin: exited), "ended")
+        XCTAssertEqual(KookyHookKit.lifecycleEvent(agent: "claude", event: "ended", hookStdin: Data()), "ended")
+        XCTAssertEqual(KookyHookKit.lifecycleEvent(agent: "gemini", event: "ended", hookStdin: killed), "ended")
+        XCTAssertEqual(KookyHookKit.lifecycleEvent(agent: "claude", event: "running", hookStdin: killed), "running")
+    }
+
     func testParseClaudeConversationIdValid() {
         let json = #"{"session_id":"sess_abc123","transcript_path":"/tmp/x","hook_event_name":"SessionStart"}"#
         let data = Data(json.utf8)
